@@ -1,5 +1,6 @@
 """Paints the app icon artwork locally with mflux Z-Image-Turbo.
-Run: ~/.local/share/uv/tools/mflux/bin/python tools/icon_gen.py"""
+Run: "${MFLUX_PYTHON:-$HOME/.local/share/uv/tools/mflux/bin/python}" tools/icon_gen.py
+MFLUX_PYTHON is the Python of an environment with mflux installed."""
 import os, sys
 from mflux.models.z_image.cli.z_image_turbo_generate import build_parser, ZImageTurboCommand
 
@@ -10,6 +11,7 @@ PROMPT = ("painterly digital painting, game app icon, a small glowing brass oil 
           "rich colors, high detail, no text, no border")
 sys.argv = [sys.argv[0], "-m", "mflux-community/z-image-turbo-mflux-q4", "--base-model", "z-image-turbo",
             "--steps", "8", "--prompt", PROMPT, "--width", "1024", "--height", "1024"]
+os.makedirs(OUT, exist_ok=True)
 args = build_parser().parse_args()
 model = ZImageTurboCommand.load(args)
 for seed in (11, 29, 47):

@@ -14,6 +14,8 @@ if [ -f assets/Emberwake.icns ]; then
   ICON="Emberwake-$(shasum assets/Emberwake.icns | cut -c1-8)"
   cp assets/Emberwake.icns "$APP/Contents/Resources/$ICON.icns"
   ICON_KEY="<key>CFBundleIconFile</key><string>$ICON</string>"
+else
+  echo "Notice: assets/Emberwake.icns not found; building without an app icon."
 fi
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
